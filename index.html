@@ -1,0 +1,185 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Student Control Center</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div>
+      <h1>Student Control Center</h1>
+      <p class="muted" id="todayLine"></p>
+    </div>
+
+    <div class="top-actions">
+      <button class="chip" id="resetBtn" title="Clears saved data">Reset</button>
+    </div>
+  </header>
+
+  <main class="grid">
+    <!-- Timetable -->
+    <section class="card">
+      <div class="card-head">
+        <h2>📅 Class Timetable</h2>
+        <button class="chip" id="addClassBtn">+ Add</button>
+      </div>
+
+      <div class="table-wrap">
+        <table class="table" aria-label="Timetable">
+          <thead>
+            <tr>
+              <th>Day</th><th>Time</th><th>Module</th><th>Room</th><th></th>
+            </tr>
+          </thead>
+          <tbody id="timetableBody"></tbody>
+        </table>
+      </div>
+
+      <dialog id="classDialog" class="dialog">
+        <form method="dialog" class="dialog-inner" id="classForm">
+          <h3>Add a class</h3>
+          <div class="row">
+            <label>Day
+              <select id="cDay" required>
+                <option>Mon</option><option>Tue</option><option>Wed</option>
+                <option>Thu</option><option>Fri</option><option>Sat</option><option>Sun</option>
+              </select>
+            </label>
+            <label>Time
+              <input id="cTime" required placeholder="08:00-09:30" />
+            </label>
+          </div>
+          <div class="row">
+            <label>Module
+              <input id="cModule" required placeholder="BIT2: Data Structures" />
+            </label>
+            <label>Room
+              <input id="cRoom" placeholder="Lab 2 / LT1" />
+            </label>
+          </div>
+
+          <div class="dialog-actions">
+            <button class="chip" value="cancel">Cancel</button>
+            <button class="btn" id="saveClassBtn" value="default">Save</button>
+          </div>
+        </form>
+      </dialog>
+    </section>
+
+    <!-- To-do -->
+    <section class="card">
+      <div class="card-head">
+        <h2>✅ To-Do</h2>
+      </div>
+
+      <form id="todoForm" class="row">
+        <input id="todoInput" placeholder="Add a task (e.g., Revise pointers 45min)" autocomplete="off" required />
+        <select id="todoTag">
+          <option value="Study">Study</option>
+          <option value="Gym">Gym</option>
+          <option value="Life">Life</option>
+        </select>
+        <button class="btn">Add</button>
+      </form>
+
+      <div class="filters">
+        <button class="chip active" data-filter="All">All</button>
+        <button class="chip" data-filter="Study">Study</button>
+        <button class="chip" data-filter="Gym">Gym</button>
+        <button class="chip" data-filter="Life">Life</button>
+        <button class="chip" data-filter="Done">Done</button>
+      </div>
+
+      <ul id="todoList" class="list"></ul>
+    </section>
+
+    <!-- Pomodoro -->
+    <section class="card">
+      <div class="card-head">
+        <h2>⏱️ Pomodoro</h2>
+      </div>
+
+      <div class="pomo">
+        <div class="pomo-time" id="pomoTime">25:00</div>
+        <div class="muted" id="pomoLabel">Focus</div>
+
+        <div class="row center">
+          <button class="btn" id="pomoStart">Start</button>
+          <button class="chip" id="pomoPause">Pause</button>
+          <button class="chip" id="pomoReset">Reset</button>
+        </div>
+
+        <div class="row">
+          <label>Focus (min)
+            <input type="number" id="focusMin" min="10" max="90" value="25" />
+          </label>
+          <label>Break (min)
+            <input type="number" id="breakMin" min="3" max="30" value="5" />
+          </label>
+        </div>
+
+        <p class="muted small">
+          Tip: Use Focus for deep work (DSA, coding labs), Break for water + quick stretch.
+        </p>
+      </div>
+    </section>
+
+    <!-- Gym tracker -->
+    <section class="card">
+      <div class="card-head">
+        <h2>💪 Gym Tracker</h2>
+      </div>
+
+      <form id="gymForm" class="row">
+        <select id="gymDay">
+          <option value="Push">Push</option>
+          <option value="Pull">Pull</option>
+          <option value="Legs">Legs</option>
+          <option value="Rest">Rest</option>
+        </select>
+        <input id="gymNote" placeholder="Notes (e.g., Bench 60kg 3x8)" />
+        <button class="btn">Log</button>
+      </form>
+
+      <ul id="gymList" class="list"></ul>
+    </section>
+
+    <!-- GPA calculator -->
+    <section class="card">
+      <div class="card-head">
+        <h2>📊 GPA Calculator</h2>
+        <button class="chip" id="addCourseBtn">+ Add</button>
+      </div>
+
+      <div class="table-wrap">
+        <table class="table" aria-label="GPA table">
+          <thead>
+            <tr>
+              <th>Course</th><th>Credits</th><th>Grade</th><th></th>
+            </tr>
+          </thead>
+          <tbody id="gpaBody"></tbody>
+        </table>
+      </div>
+
+      <div class="gpa-foot">
+        <div>
+          <div class="muted small">Estimated GPA</div>
+          <div class="gpa-num" id="gpaValue">0.00</div>
+        </div>
+        <div class="muted small">
+          Uses simple 4.0 scale mapping: A=4, B=3, C=2, D=1, F=0
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer muted small">
+    Data is saved locally in your browser (localStorage). Works offline.
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
